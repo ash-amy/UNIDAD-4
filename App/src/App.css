@@ -1,0 +1,9 @@
+.Inicio {
+  display: flex;
+  justify-content: center;
+  justify-items: center;
+}
+
+.Titulo {
+  background-color: aqua;
+}

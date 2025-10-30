@@ -1,0 +1,12 @@
+.form {
+  background-color: lightskyblue;
+  display: flex;
+  justify-content: center;
+  justify-items: center;
+  margin: 10px auto;
+  width: 200px;
+}
+
+.contenedor {
+    border: 3px;
+}
