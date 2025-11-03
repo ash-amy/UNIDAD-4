@@ -4,6 +4,7 @@ import './App.css'
 import app from './firebase'
 import AddUser from './components/AddUser';
 import UserList from './components/UserList';
+import RegistarUsuario from './components/RegistrarUsuario';
 
 function App() {
   console.log(app);
@@ -17,6 +18,9 @@ function App() {
       <AddUser />
       <hr />
       <UserList />
+
+      <hr />
+      <RegistarUsuario />
     </>
   )
 }

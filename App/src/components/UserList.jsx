@@ -6,12 +6,16 @@ import './UserList.css'
 function UserList() {
     const [usuarios, setUsuarios] = useState([]);
 
-    // constantes para editar
+    //===============================
+    // // constantes para editar
+    //===============================
     const [editandoID, setEditandoID] = useState(null);
     const [nombreEditado, setNombreEditado] = useState("");
     const [edadEditada, setEdadEditada] = useState("");
 
+    //===============================
     // Funcion para editar
+    //===============================
     const editarUsuario = async (id) => {
         const usuarioRef = doc(db, "usuarios", id);
         await updateDoc(usuarioRef, {
@@ -23,6 +27,9 @@ function UserList() {
 
 
 
+    //===============================================
+    // Función para obtener los usuarios
+    //===============================================
     useEffect(() => {
         const ObtenerUsuarios = onSnapshot(collection(db, "usuarios"), (snapshot) => {
             const lista = snapshot.docs.map((doc) => ({
@@ -34,6 +41,24 @@ function UserList() {
 
         return () => ObtenerUsuarios();
     }, []);
+
+    //====================================================
+    //Función para Eliminar usuarios
+    //====================================================
+    const eliminarUsuario = async (id) => {
+        const confirmar = window.confirm("¿Estás seguro de que deseas eliminar este usuario?");
+        if (confirmar) {
+            await deleteDoc(doc(db, "usuarios", id));
+            alert("Usuario eliminado correctamente");
+        } else {
+            alert("Error al eliminar");
+        }
+    }
+
+
+    //===============================================
+    //Mostrar los usuarios
+    //===============================================
 
     return(
         <div className="Form">
